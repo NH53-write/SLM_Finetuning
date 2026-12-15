@@ -1,0 +1,140 @@
+{
+  "pretrained": {
+    "checkpoint": "/workspace/checkpoints/checkpoints_2026-09-15/model_step_48500_final.pt",
+    "global_step": 48500,
+    "loss": {
+      "test": {
+        "rows": 5981,
+        "target_tokens": 4927467,
+        "nll_all": 1.8795138895891514,
+        "n_all": 4927467,
+        "nll_content": 1.7981405201431653,
+        "n_content": 4892981,
+        "nll_im_end": 18.76168277226711,
+        "n_im_end": 22854,
+        "nll_eot": 2.9398029649110082,
+        "n_eot": 11632,
+        "ppl_all": 6.550319909432156,
+        "ppl_content": 6.038408719160444,
+        "p_im_end": 2.7765257627717216e-06
+      },
+      "replay_val": {
+        "rows": 512,
+        "target_tokens": 589824,
+        "nll_all": 2.595878149072329,
+        "n_all": 589824,
+        "nll_content": 2.5962565359964174,
+        "n_content": 589201,
+        "nll_im_end": NaN,
+        "n_im_end": 0,
+        "nll_eot": 2.2380141718238353,
+        "n_eot": 623,
+        "ppl_all": 13.408356729044952,
+        "ppl_content": 13.41343123590771,
+        "p_im_end": NaN
+      }
+    },
+    "generation": {
+      "n_prompts": 106,
+      "stop_rate": 0.09433962264150944,
+      "hit_max_rate": 0.9056603773584906,
+      "mean_new_tokens": 241.71698113207546,
+      "median_new_tokens": 256,
+      "mean_rep4": 0.6795548648421206,
+      "looping_rate": 0.8207547169811321,
+      "leak_im_start_rate": 0.0
+    },
+    "mc": {
+      "hellaswag": {
+        "n": 10042,
+        "acc": 0.335291774546903,
+        "acc_stderr": 0.004711275408138091,
+        "acc_norm": 0.39235212109141604,
+        "acc_norm_stderr": 0.004872765504069728
+      },
+      "arc_easy": {
+        "n": 2376,
+        "acc": 0.6182659932659933,
+        "acc_stderr": 0.009968648851839831,
+        "acc_norm": 0.5387205387205387,
+        "acc_norm_stderr": 0.01022897267838948
+      },
+      "arc_challenge": {
+        "n": 1172,
+        "acc": 0.2645051194539249,
+        "acc_stderr": 0.012889272949313479,
+        "acc_norm": 0.29180887372013653,
+        "acc_norm_stderr": 0.013284525292403588
+      }
+    }
+  },
+  "sft": {
+    "checkpoint": "/workspace/checkpoints_sft/checkpoints_2026-10-07/model_step_1602.pt",
+    "global_step": 1602,
+    "loss": {
+      "test": {
+        "rows": 5981,
+        "target_tokens": 4927467,
+        "nll_all": 1.305464068394414,
+        "n_all": 4927467,
+        "nll_content": 1.312130092036589,
+        "n_content": 4892981,
+        "nll_im_end": 0.542702278930642,
+        "n_im_end": 22854,
+        "nll_eot": 4.95884448669362e-05,
+        "n_eot": 11632,
+        "ppl_all": 3.689400830812656,
+        "ppl_content": 3.714076617290233,
+        "p_im_end": 0.7755261588369944
+      },
+      "replay_val": {
+        "rows": 512,
+        "target_tokens": 589824,
+        "nll_all": 2.614852892027961,
+        "n_all": 589824,
+        "nll_content": 2.6152136404851656,
+        "n_content": 589201,
+        "nll_im_end": NaN,
+        "n_im_end": 0,
+        "nll_eot": 2.2737002698031894,
+        "n_eot": 623,
+        "ppl_all": 13.665205969286204,
+        "ppl_content": 13.670136560555134,
+        "p_im_end": NaN
+      }
+    },
+    "generation": {
+      "n_prompts": 106,
+      "stop_rate": 0.660377358490566,
+      "hit_max_rate": 0.33962264150943394,
+      "mean_new_tokens": 179.5,
+      "median_new_tokens": 208,
+      "mean_rep4": 0.16055956466391272,
+      "looping_rate": 0.18867924528301888,
+      "leak_im_start_rate": 0.0
+    },
+    "mc": {
+      "hellaswag": {
+        "n": 10042,
+        "acc": 0.3339972117108146,
+        "acc_stderr": 0.004706748152125276,
+        "acc_norm": 0.39713204540928104,
+        "acc_norm_stderr": 0.004883037758919803
+      },
+      "arc_easy": {
+        "n": 2376,
+        "acc": 0.6047979797979798,
+        "acc_stderr": 0.010031894052791137,
+        "acc_norm": 0.5416666666666666,
+        "acc_norm_stderr": 0.01022409720917647
+      },
+      "arc_challenge": {
+        "n": 1172,
+        "acc": 0.26621160409556316,
+        "acc_stderr": 0.012915774781523113,
+        "acc_norm": 0.28242320819112626,
+        "acc_norm_stderr": 0.013155456884097213
+      }
+    }
+  }
+}

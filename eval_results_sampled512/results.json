@@ -1,0 +1,42 @@
+{
+  "pretrained": {
+    "checkpoint": "/workspace/checkpoints/checkpoints_2026-09-15/model_step_48500_final.pt",
+    "global_step": 48500,
+    "generation": {
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "seed": 123,
+        "max_new_tokens": 512
+      },
+      "n_prompts": 106,
+      "stop_rate": 0.18867924528301888,
+      "hit_max_rate": 0.8113207547169812,
+      "mean_new_tokens": 440.16037735849056,
+      "median_new_tokens": 512,
+      "mean_rep4": 0.5836358572189081,
+      "looping_rate": 0.6981132075471698,
+      "leak_im_start_rate": 0.0
+    }
+  },
+  "sft": {
+    "checkpoint": "/workspace/checkpoints_sft/checkpoints_2026-10-07/model_step_1602.pt",
+    "global_step": 1602,
+    "generation": {
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "seed": 123,
+        "max_new_tokens": 512
+      },
+      "n_prompts": 106,
+      "stop_rate": 0.9716981132075472,
+      "hit_max_rate": 0.02830188679245283,
+      "mean_new_tokens": 204.12264150943398,
+      "median_new_tokens": 208,
+      "mean_rep4": 0.07600719418059296,
+      "looping_rate": 0.02830188679245283,
+      "leak_im_start_rate": 0.0
+    }
+  }
+}
