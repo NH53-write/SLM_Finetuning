@@ -1,0 +1,52 @@
+
+===========================================================
+
+Command to start SFT (with two L40S GPUs):
+    
+NCCL_P2P_DISABLE=1 NCCL_DEBUG=WARN torchrun --standalone --nproc_per_node=2 sft_script.py --sft_data_dir /workspace/sft_data \
+    --pretrained_model_path /workspace/checkpoints/checkpoints_2026-09-15/model_step_48500_final.pt \
+    --save_model_to_path /workspace/checkpoints_sft \
+    --num_epochs 2 --warmup_steps 50 \
+	--eval_freq_steps 150 --eval_num_batches 8 --save_freq_steps 250 \
+    --batch_size 30 --num_gpu_workers 2
+
+
+===========================================================
+
+Command to resume SFT:
+
+
+NCCL_P2P_DISABLE=1 NCCL_DEBUG=WARN torchrun --standalone --nproc_per_node=2 sft_script.py --sft_data_dir /workspace/sft_data \
+    --pretrained_model_path /workspace/checkpoints/checkpoints_2026-09-15/model_step_48500_final.pt \
+    --save_model_to_path /workspace/checkpoints_sft \
+    --max_steps 1602 --lr 0.0000050087 --decay_steps 534 \
+    --eval_freq_steps 150 --eval_num_batches 8 --save_freq_steps 250 \
+    --batch_size 30 --num_gpu_workers 2
+
+
+========================================================================================================================================
+
+Notes on resuming SFT:
+
+========================
+
+- The training is being resumed after two epochs. The training has run for 1068 steps over these two epochs.
+
+- In the original command, decay_steps defaults to -1, which decays over all steps after the warmup.
+  decay_steps is the number of steps for which the decay should be applied. It is NOT the step at which the decay should start.
+  While resuming, decay_steps = 534. This means decay_start = 1068, since decay_start = max(warmup_steps, max_steps - decay_steps).
+
+- The LR passed is where epoch 2 ended (last logged value, step 1060). 
+  With decay_steps = 534, a new cosine decay runs from this LR down to 10% of it (≈5.0e-7) over epoch 3. 
+  It starts where the first decay ended, so the LR doesn't jump.
+
+
+- warmup_steps aren't passed when training is resumed, as global_step (starting at 1068), is higher than 100. 
+  Also, the LR should continue decaying from where it stopped. Passing warmup_steps = 1068 + 100 = 1168 wouldn't achieve that.
+
+- pretrained_model_path is ignored when training resumes. resolve_resume_path() finds model_step_1068.pt in /workspace/checkpoints_sft and 
+  loads the weights and optimizer state from it.
+
+- With the flags above, max_steps=1602 and num_epochs=3 are equivalent (both give 1602 total steps). 
+  max_steps makes it explicit where the run ends.
+
