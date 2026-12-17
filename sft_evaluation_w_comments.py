@@ -730,3 +730,18 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+## To run this script:
+# python sft_evaluation_sampling.py --skip_loss --skip_mc \
+#     --pretrained /workspace/checkpoints/checkpoints_2026-09-15/model_step_48500_final.pt \
+#     --sft /workspace/checkpoints_sft/checkpoints_2026-10-07/model_step_1602.pt \
+#     --gen_temperature 0.7 --gen_top_p 0.9 --gen_max_new_tokens 512 \
+#     --out_dir /workspace/eval_results_sampled512
+
+
+## Running the greedy evaluation script (which includes the loss, HellaSwag/ARC numbers, and p_im_end):
+# python sft_evaluation.py \
+#     --pretrained /workspace/checkpoints/checkpoints_2026-09-15/model_step_48500_final.pt \
+#     --sft /workspace/checkpoints_sft/checkpoints_2026-10-07/model_step_1602.pt \
+#     --out_dir /workspace/eval_results_greedy_decode
